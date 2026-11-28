@@ -1,4 +1,4 @@
-import QuickLoginButton from '../_components/quick-login-button';
+import QuickLoginButton from '../../../components/auth/quick-login-button';
 import {
 	Card,
 	CardContent,
@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/card';
 
 import Logo from '@/components/Logo';
-import LoginForm from '@/app/(auth)/_components/login-form';
+import LoginForm from '@/components/auth/login-form';
 
 const LoginPage = () => {
 	return (

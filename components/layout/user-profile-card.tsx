@@ -1,5 +1,6 @@
 'use client';
 
+import { Role, Level } from '@/types/types';
 import EditProfileForm from '../form/edit-profile-form';
 import {
 	Card,
@@ -11,24 +12,24 @@ import {
 	CardFooter,
 } from '@/components/ui/card';
 import { Mail, AtSign, Calendar, Edit2 } from 'lucide-react';
+import { User } from 'next-auth';
 
-interface UserProfileCardProps {
-	user: {
-		id: string;
-		name: string;
-		email: string;
-		username: string;
-		createdAt?: string;
-	} | null;
-}
 
-const UserProfileCard = ({ user }: UserProfileCardProps) => {
+const UserProfileCard = ({ user }: { user: User }) => {
 	const joinDate = user?.createdAt
 		? new Date(user.createdAt).toLocaleDateString('vi-VN', {
-				year: 'numeric',
-				month: 'long',
-				day: 'numeric',
-			})
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric',
+		})
+		: 'N/A';
+
+	const latestUserUpdated = user?.createdAt
+		? new Date(user.updatedAt).toLocaleDateString('vi-VN', {
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric',
+		})
 		: 'N/A';
 
 	return (
@@ -67,30 +68,47 @@ const UserProfileCard = ({ user }: UserProfileCardProps) => {
 
 			{/* User Details */}
 			<CardContent className='space-y-4'>
-				{/* Email */}
-				<div className='flex items-center gap-3'>
-					<Mail className='w-5 h-5' />
-					<div>
-						<p className='text-sm'>Email</p>
-						<p className='text-sm font-medium'>{user?.email}</p>
+				<div className='grid grid-cols-2 gap-3'>
+					{/* Email */}
+					<div className='flex items-center gap-3'>
+						<Mail className='w-5 h-5' />
+						<div>
+							<p className='text-sm'>Trình độ hiện tại</p>
+							<p className='text-sm font-medium'>{user?.currentLevel}</p>
+						</div>
 					</div>
-				</div>
-
-				{/* Username */}
-				<div className='flex items-center gap-3'>
-					<AtSign className='w-5 h-5' />
-					<div>
-						<p className='text-sm'>Tên người dùng</p>
-						<p className='text-sm font-medium'>{user?.username}</p>
+					{/* Email */}
+					<div className='flex items-center gap-3'>
+						<Mail className='w-5 h-5' />
+						<div>
+							<p className='text-sm'>Email</p>
+							<p className='text-sm font-medium'>{user?.email}</p>
+						</div>
 					</div>
-				</div>
 
-				{/* Join Date */}
-				<div className='flex items-center gap-3'>
-					<Calendar className='w-5 h-5' />
-					<div>
-						<p className='text-sm'>Ngày tham gia</p>
-						{/* <p className='text-sm font-medium'>{joinDate}</p> */}
+					{/* Username */}
+					<div className='flex items-center gap-3'>
+						<AtSign className='w-5 h-5' />
+						<div>
+							<p className='text-sm'>Tên người dùng</p>
+							<p className='text-sm font-medium'>{user?.username}</p>
+						</div>
+					</div>
+
+					{/* Join Date */}
+					<div className='flex items-center gap-3'>
+						<Calendar className='w-5 h-5' />
+						<div>
+							<p className='text-sm'>Ngày tham gia</p>
+							<p className='text-sm font-medium'>{joinDate}</p>
+						</div>
+					</div>
+					<div className='flex items-center gap-3'>
+						<Calendar className='w-5 h-5' />
+						<div>
+							<p className='text-sm'>Sửa đổi lần cuối</p>
+							<p className='text-sm font-medium'>{latestUserUpdated}</p>
+						</div>
 					</div>
 				</div>
 			</CardContent>

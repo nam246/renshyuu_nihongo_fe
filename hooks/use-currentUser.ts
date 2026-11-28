@@ -10,7 +10,7 @@ export function useCurrentUser(requireAuth = true) {
 
 	useEffect(() => {
 		if (requireAuth && status === 'unauthenticated') {
-			// router.push('/login');
+			router.push('/');
 		}
 	}, [status, requireAuth, router]);
 

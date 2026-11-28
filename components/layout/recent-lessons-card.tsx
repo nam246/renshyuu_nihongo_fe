@@ -1,6 +1,6 @@
 'use client';
 
-import { ItemLevelBadge } from '@/components/entities';
+import { ItemLevelBadge } from '@/components/entities/item-level-badge';
 import {
 	Card,
 	CardHeader,

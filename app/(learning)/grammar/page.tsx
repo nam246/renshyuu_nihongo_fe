@@ -1,9 +1,9 @@
 import { Grammar, Lesson, Level } from '@/types/types';
 import { getLessons, getGrammars } from '@/lib/data';
 
-import PageHeader from '@/components/layout/page-header';
-import LessonItem from '@/components/entities/lesson-items';
-import { GrammarList } from '@/components/entities';
+import PageHeader from '@/components/featured/page-header';
+import LessonItem from '@/components/entities/item-lesson';
+import { ListGrammar } from '@/components/entities/list-grammar';
 import FilterBar from '@/components/layout/filter-bar';
 
 export default async function LearningGrammarPage({
@@ -45,9 +45,9 @@ export default async function LearningGrammarPage({
 
 			{/* Danh sách bài học */}
 			<div className='space-y-4'>
-				{lessons?.map((lesson, index) => (
+				{lessons.length > 0 && lessons.map((lesson, index) => (
 					<LessonItem key={index} lesson={lesson}>
-						<GrammarList grammars={grammarsByLessonId(lesson.id)} />
+						<ListGrammar grammars={grammarsByLessonId(lesson.id)} />
 					</LessonItem>
 				))}
 			</div>

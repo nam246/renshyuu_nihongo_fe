@@ -13,7 +13,7 @@ interface BookmarkResponse {
 	isBookmarked: boolean;
 }
 
-export function BookmarkedButton({
+export function ButtonBookmarked({
 	itemId,
 	itemType,
 	isBookmarked: initialIsBookmarked = false,

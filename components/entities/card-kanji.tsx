@@ -33,11 +33,11 @@ import {
 } from '@/components/ui/item';
 
 import { ItemLevelBadge } from './item-level-badge';
-import { BookmarkedButton } from './bookmarked-button';
-import { CopyButton } from './copy-button';
-import { AudioButton } from './audio-button';
-import { BookOpen, Volume2 } from 'lucide-react';
-import { ExampleItem } from './example-item';
+import { ButtonBookmarked } from './button-bookmarked';
+import { ButtonCopy } from './button-copy';
+import { ButtonAudio } from './button-audio';
+import { BookOpen, Eye, Volume2 } from 'lucide-react';
+import { ItemExample } from './item-example';
 // import DetailsNotFound from '../../../_components/details-not-found';
 // import Examples from '../../../_components/examples';
 // import DetailsHeader from '../../../_components/details-header';
@@ -55,7 +55,7 @@ export function KanjiCard({ kanji }: { kanji: Kanji }) {
 						</span>
 					)}
 				</div>
-				<BookmarkedButton 
+				<ButtonBookmarked 
 					itemId={kanji.id}
 					itemType='kanji'
 				/>
@@ -120,19 +120,19 @@ export function KanjiCard({ kanji }: { kanji: Kanji }) {
 
 			{/* Actions */}
 			<CardFooter className='flex gap-2'>
-				<CopyButton character={kanji.character} />
+				<ButtonCopy character={kanji.character} />
 				<KanjiDetails kanji={kanji} />
-				<AudioButton word={kanji.character} />
+				<ButtonAudio word={kanji.character} />
 			</CardFooter>
 		</Card>
 	);
 }
 
-function KanjiDetails({ kanji }: { kanji: Kanji }) {
+export function KanjiDetails({ kanji }: { kanji: Kanji }) {
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant='outline'>Chi tiết</Button>
+				<Button variant='outline' size="icon-sm"><Eye /></Button>
 			</DialogTrigger>
 			<DialogContent className='min-w-[1000]'>
 				<DialogHeader>
@@ -153,13 +153,13 @@ function KanjiDetails({ kanji }: { kanji: Kanji }) {
 						<ItemLevelBadge level={kanji.level} />
 					</ItemContent>
 					<ItemActions>
-						<AudioButton word={kanji.character} />
+						<ButtonAudio word={kanji.character} />
 					</ItemActions>
 				</Item>
 				<h3>Các ví dụ sử dụng từ vựng trong ngữ cảnh thực tế</h3>
 				{kanji.examples &&
 					kanji.examples.map((example, index) => (
-						<ExampleItem key={index} example={example} />
+						<ItemExample key={index} example={example} />
 					))}
 				<DialogFooter>
 					<DialogClose asChild>

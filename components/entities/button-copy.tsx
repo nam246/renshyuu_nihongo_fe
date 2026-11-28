@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export function CopyButton({ character }: { character: string }) {
+export function ButtonCopy({ character }: { character: string }) {
 	const [copied, setCopied] = useState(false);
 	const handleCopy = (text: string) => {
 		navigator.clipboard.writeText(text);

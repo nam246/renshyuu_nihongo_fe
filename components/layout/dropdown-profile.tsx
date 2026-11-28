@@ -34,6 +34,8 @@ type Props = {
 const ProfileDropdown = ({ trigger, defaultOpen, align = 'end' }: Props) => {
 
 	const handleLogout = async () => {
+		localStorage.removeItem('access_token');
+		localStorage.removeItem('accessToken');
 		await signOut({
 			callbackUrl: '/',
 			redirect: true,

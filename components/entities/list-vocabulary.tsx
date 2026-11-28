@@ -1,8 +1,8 @@
-import { VocabularyCard } from './vocabulary-card';
+import { VocabularyCard } from './card-vocabulary';
 import { ItemGroup } from '@/components/ui/item';
 import { Vocabulary } from '@/types/types';
 
-export function VocabularyList({
+export function ListVocabulary({
 	vocabularies,
 }: {
 	vocabularies: Vocabulary[];

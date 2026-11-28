@@ -10,8 +10,6 @@ import ProfileDropdown from '@/components/layout/dropdown-profile';
 export default function LoginButton() {
 	const { user, isLoading, isAuthenticated } = useCurrentUser();
 
-	console.log(user);
-
 	if (!user) {
 		return (
 			<Button className='rounded-lg max-md:hidden' asChild>

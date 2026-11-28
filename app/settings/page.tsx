@@ -1,4 +1,4 @@
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import UserSettings from '../../components/layout/user-settings';
 
 export default function SettingsPage() {

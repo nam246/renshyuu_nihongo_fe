@@ -1,21 +1,8 @@
 import { getLessons, getVocabularies } from '@/lib/data';
 import { Lesson, Level, ResponseData, Vocabulary } from '@/types/types';
-
-import { BookOpen, Filter, Search } from 'lucide-react';
-
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-
-import PageHeader from '@/components/layout/page-header';
-import LessonItem from '@/components/entities/lesson-items';
-import { VocabularyList } from '@/components/entities';
+import PageHeader from '@/components/featured/page-header';
+import LessonItem from '@/components/entities/item-lesson';
+import { ListVocabulary } from '@/components/entities/list-vocabulary';
 import FilterBar from '@/components/layout/filter-bar';
 
 export default async function LearningVocabularyPage({
@@ -34,9 +21,6 @@ export default async function LearningVocabularyPage({
 		return vocabularies.items.filter((v) => v.lessonId === lessonId);
 	};
 
-	console.log(lessons);
-	
-
 	return (
 		<>
 			{/* Header */}
@@ -48,7 +32,7 @@ export default async function LearningVocabularyPage({
 				{lessons.length > 0 &&
 					lessons.map((lesson, idx) => (
 						<LessonItem lesson={lesson} key={idx}>
-							<VocabularyList vocabularies={vocabulariesByLessonId(lesson.id)} />
+							<ListVocabulary vocabularies={vocabulariesByLessonId(lesson.id)} />
 						</LessonItem>
 					))}
 			</div>

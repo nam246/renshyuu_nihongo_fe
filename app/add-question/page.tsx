@@ -9,7 +9,7 @@ import {
 	CardContent,
 } from '@/components/ui/card';
 import { Plus, Save, X } from 'lucide-react';
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import { AddQuestionForm } from '../../components/form/add-question-form';
 
 interface QuestionOption {

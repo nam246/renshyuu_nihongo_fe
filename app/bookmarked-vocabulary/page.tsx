@@ -2,8 +2,8 @@ import { Suspense } from 'react';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 
-import VocabularyListDisplay from '../../components/layout/vocabulary-list-display';
-import PageHeader from '@/components/layout/page-header';
+import VocabularyListDisplay from '../../components/featured/vocabulary-list-display';
+import PageHeader from '@/components/featured/page-header';
 import { getBookmarked } from '@/lib/data';
 import { Bookmarked } from '@/types/types';
 

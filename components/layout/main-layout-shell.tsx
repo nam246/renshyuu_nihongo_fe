@@ -12,6 +12,7 @@ import ProfileDropdown from '@/components/layout/dropdown-profile';
 import DashBoardSideboardProvider from './dashboard-sideboard-provider';
 import PageBreadcrumb from '@/components/layout/breadcrumb';
 import { NotificationDropdown } from '@/components/layout/dropdown-notification';
+import { useCurrentUser } from '@/hooks/use-currentUser';
 
 export default function MainLayoutShell({
 	children,
@@ -21,6 +22,7 @@ export default function MainLayoutShell({
 	const pathname = usePathname();
 	const isAuthPage =
 		pathname?.startsWith('/login') || pathname?.startsWith('/register');
+	const { isAuthenticated, isLoading } = useCurrentUser(false);
 
 	if (isAuthPage) {
 		return <main className='min-h-screen w-full'>{children}</main>;
@@ -39,16 +41,22 @@ export default function MainLayoutShell({
 							</div>
 							<div className='flex items-center gap-1.5'>
 								<NotificationDropdown />
-								<ProfileDropdown
-									trigger={
-										<Button variant='ghost' size='icon' className='size-9.5'>
-											<Avatar className='size-9.5 rounded-md'>
-												<AvatarImage src='https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png' />
-												<AvatarFallback>JD</AvatarFallback>
-											</Avatar>
-										</Button>
-									}
-								/>
+								{isAuthenticated ? (
+									<ProfileDropdown
+										trigger={
+											<Button variant='ghost' size='icon' className='size-9.5'>
+												<Avatar className='size-9.5 rounded-md'>
+													<AvatarImage src='https://cdn.shadcnstudio.com/ss-assets/avatar/avatar-1.png' />
+													<AvatarFallback>JD</AvatarFallback>
+												</Avatar>
+											</Button>
+										}
+									/>
+								) : !isLoading ? (
+									<Button variant='ghost' asChild>
+										<Link href='/login'>Login</Link>
+									</Button>
+								) : null}
 							</div>
 						</div>
 					</header>

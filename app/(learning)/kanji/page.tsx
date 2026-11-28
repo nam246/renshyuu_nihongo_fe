@@ -1,4 +1,4 @@
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import { Filter, Search } from 'lucide-react';
 
 import {
@@ -11,9 +11,9 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Lesson, Kanji, Level } from '@/types/types';
-import LessonItem from '@/components/entities/lesson-items';
+import LessonItem from '@/components/entities/item-lesson';
 import { getLessons, getKanjis } from '@/lib/data';
-import { KanjiList } from '@/components/entities';
+import { ListKanji } from '@/components/entities/list-kanji';
 import FilterBar from '@/components/layout/filter-bar';
 
 export default async function LearningKanjiPage({
@@ -29,10 +29,7 @@ export default async function LearningKanjiPage({
 
 	const kanjiByLessonId = (lessonId: string): Kanji[] => {
 		return kanjis.filter((kanji) => kanji.lessonId === lessonId);
-	};
-	console.log(lessons);
-	console.log(kanjis);
-	
+	};	
 	
 	return (
 		<>
@@ -45,7 +42,7 @@ export default async function LearningKanjiPage({
 				{lessons.length > 0 &&
 					lessons.map((lesson, idx) => (
 						<LessonItem lesson={lesson} key={idx}>
-							<KanjiList kanjis={kanjiByLessonId(lesson.id)} />
+							<ListKanji kanjis={kanjiByLessonId(lesson.id)} />
 						</LessonItem>
 					))}
 			</div>

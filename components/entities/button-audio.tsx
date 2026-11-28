@@ -1,9 +1,9 @@
 'use client';
 
-import { AudioLines } from 'lucide-react';
+import { Volume2 } from "lucide-react";
 import { Button } from '@/components/ui/button';
 
-export function AudioButton({ word }: { word: string }) {
+export function ButtonAudio({ word }: { word: string }) {
 	const handleSpeak = (text: string) => {
 		if ('speechSynthesis' in window) {
 			const utterance = new SpeechSynthesisUtterance(text);
@@ -12,8 +12,8 @@ export function AudioButton({ word }: { word: string }) {
 		}
 	};
 	return (
-		<Button variant='secondary' onClick={() => handleSpeak(word)}>
-			<AudioLines />
+		<Button variant='secondary' size='icon-sm' onClick={() => handleSpeak(word)}>
+			<Volume2 />
 		</Button>
 	);
 }

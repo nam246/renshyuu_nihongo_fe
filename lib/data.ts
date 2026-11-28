@@ -1,10 +1,10 @@
-import { ResponseData ,Vocabulary } from '../types/types';
+import { Grammar, Kanji, Lesson, ResponseData, Vocabulary } from '../types/types';
 
 // Nên đổi tên thành data-server. maybe?
 // Để data-client cho client components only
 const API_URL = process.env.API_URL;
 
-export async function getLessons(params?: string) {
+export async function getLessons(params?: string): Promise<Lesson[]> {
 	try {
 		const res = await fetch(`${API_URL}/lesson?level=${params}`);
 		if (!res.ok) {
@@ -65,7 +65,7 @@ export async function getVocabularyById(id: string): Promise<Vocabulary> {
 	}
 }
 
-export async function getGrammars() {
+export async function getGrammars(): Promise<Grammar[]> {
 	try {
 		const res = await fetch(`${API_URL}/grammar`);
 		if (!res.ok) {
@@ -99,9 +99,9 @@ export async function getGrammarById(id: string) {
 	}
 }
 
-export async function getKanjis() {
+export async function getKanjis(): Promise<Kanji[]> {
 	try {
-		const res = await fetch(`${API_URL}/kanjis`);
+		const res = await fetch(`${API_URL}/kanji`);
 		if (!res.ok) {
 			if (res.status === 404) {
 				throw new Error('No kanjis found');

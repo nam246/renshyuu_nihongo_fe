@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCurrentUser } from '@/hooks/use-currentUser';
 import UserProfileCard from '../../components/layout/user-profile-card';
 import EditProfileForm from '../../components/form/edit-profile-form';
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import {
 	Sheet,
 	SheetClose,
@@ -48,7 +48,7 @@ import {
 
 const ProfilePage = () => {
 	const router = useRouter();
-	const { user, isLoading } = useCurrentUser();
+	const { user, isLoading } = useCurrentUser(false);
 	const [showEditForm, setShowEditForm] = useState(false);
 
 	return (
@@ -60,7 +60,7 @@ const ProfilePage = () => {
 			/>
 
 			{/* Profile Card */}
-			<UserProfileCard />
+			<UserProfileCard user={user} />
 
 			<Card className='mb-4 border-red-500'>
 				<CardHeader>

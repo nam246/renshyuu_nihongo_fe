@@ -7,9 +7,9 @@ import {
 } from '@/components/ui/item';
 import { BookOpen, Volume2 } from 'lucide-react';
 import { Example } from '@/types/types';
-import { AudioButton } from './audio-button';
+import { ButtonAudio } from './button-audio';
 
-export function ExampleItem({ example }: { example: Example }) {
+export function ItemExample({ example }: { example: Example }) {
 	return (
 		<Item
 			variant='outline'
@@ -28,7 +28,7 @@ export function ExampleItem({ example }: { example: Example }) {
 							{example.description}
 						</ItemDescription>
 					</div>
-					<AudioButton word={example.title} />
+					<ButtonAudio word={example.title} />
 				</div>
 			</ItemContent>
 		</Item>

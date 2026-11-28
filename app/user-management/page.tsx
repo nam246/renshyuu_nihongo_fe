@@ -14,7 +14,7 @@ import {
 	TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import { Card, CardContent } from '@/components/ui/card';
 
 const mockUsers = [

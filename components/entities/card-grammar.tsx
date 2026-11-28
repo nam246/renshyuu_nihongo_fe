@@ -14,8 +14,8 @@ import {
 import { ChevronRight } from 'lucide-react';
 import { Grammar } from '@/types/types';
 import { ItemLevelBadge } from './item-level-badge';
-import { BookmarkedButton } from './bookmarked-button';
-import { AudioButton } from './audio-button';
+import { ButtonBookmarked } from './button-bookmarked';
+import { ButtonAudio } from './button-audio';
 import {
 	Card,
 	CardAction,
@@ -25,7 +25,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from '@/components/ui/card';
-import { ExampleItem } from './example-item';
+import { ItemExample } from './item-example';
 import { Button } from '@/components/ui/button';
 import {
 	Dialog,
@@ -40,16 +40,16 @@ import {
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { AddNotesButton } from './add-notes-button';
+import { ButtonAddNotes } from './button-add-notes';
 
-export function GrammarCard({ grammar }: { grammar: Grammar }) {
+export function CardGrammar({ grammar }: { grammar: Grammar }) {
 	return (
 		<Card>
 			<CardHeader>
 				<div className='flex justify-between items-center mb-2'>
 					<ItemLevelBadge level={grammar.level} />
 					<ItemActions>
-						<BookmarkedButton
+						<ButtonBookmarked
 							itemId={grammar.id}
 							itemType='grammar'
 						/>
@@ -125,7 +125,7 @@ function GrammarDetails({ grammar }: { grammar: Grammar }) {
 					<TabsContent value='examples' className='space-y-4 mt-4'>
 						{grammar.examples &&
 							grammar.examples.map((example, index) => (
-								<ExampleItem key={index} example={example} />
+								<ItemExample key={index} example={example} />
 							))}
 					</TabsContent>
 
@@ -162,7 +162,7 @@ function GrammarDetails({ grammar }: { grammar: Grammar }) {
 					<DialogClose asChild>
 						<Button variant='outline'>Đóng</Button>
 					</DialogClose>
-					<AddNotesButton />
+					<ButtonAddNotes />
 				</DialogFooter>
 			</DialogContent>
 		</Dialog>

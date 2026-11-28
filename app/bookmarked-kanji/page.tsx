@@ -1,8 +1,8 @@
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 
-import KanjiListDisplay from '../../components/layout/kanji-list-display';
-import PageHeader from '@/components/layout/page-header';
+import KanjiListDisplay from '../../components/featured/kanji-list-display';
+import PageHeader from '@/components/featured/page-header';
 import { getBookmarked } from '@/lib/data';
 import { Bookmarked } from '@/types/types';
 

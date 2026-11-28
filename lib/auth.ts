@@ -1,9 +1,20 @@
 import type { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
-import bcrypt from 'bcryptjs';
+import type { Level, Role } from '@/types/types';
 
-// Import database hoặc model User của bạn
-// import { getUserByUsername } from "./db";
+interface LoginResponse {
+	accessToken: string;
+	user: {
+		id: string;
+		name: string;
+		email: string;
+		currentLevel: Level;
+		username: string;
+		role: Role;
+		createdAt: string;
+		updatedAt: string;
+	};
+}
 
 export const authOptions: NextAuthOptions = {
 	providers: [
@@ -25,30 +36,41 @@ export const authOptions: NextAuthOptions = {
 					throw new Error('Username và password là bắt buộc');
 				}
 
-				// Tìm user trong database
-				// Ví dụ giả định:
-				const user = await getUserByUsername(credentials.username);
+				const res = await fetch(`${process.env.API_URL}/auth/login`, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						username: credentials.username,
+						password: credentials.password,
+					}),
+				});
 
-				if (!user) {
+				if (res.status === 401) {
 					throw new Error('Username hoặc password không đúng');
 				}
-
-				// Kiểm tra password
-				const isPasswordValid = await bcrypt.compare(
-					credentials.password,
-					user.hashedPassword,
-				);
-
-				if (!isPasswordValid) {
-					throw new Error('Username hoặc password không đúng');
+				if (res.status === 429) {
+					throw new Error('Thử quá nhiều lần, vui lòng đợi một chút');
+				}
+				if (!res.ok) {
+					throw new Error('Không thể đăng nhập, thử lại sau');
 				}
 
-				// Trả về user object (sẽ được lưu vào JWT)
+				const data = (await res.json()) as LoginResponse;
+
+				if (!data.accessToken || !data.user?.id) {
+					throw new Error('Phản hồi đăng nhập không hợp lệ');
+				}
+
 				return {
-					id: user.id,
-					username: user.username,
-					email: user.email,
-					role: user.role,
+					id: String(data.user.id),
+					name: data.user.name,
+					username: data.user.username,
+					email: data.user.email,
+					role: data.user.role,
+					currentLevel: data.user.currentLevel,
+					accessToken: data.accessToken,
+					createdAt: data.user.createdAt,
+					updatedAt: data.user.updatedAt
 				};
 			},
 		}),
@@ -65,8 +87,14 @@ export const authOptions: NextAuthOptions = {
 			// Lần đầu đăng nhập, thêm thông tin user vào token
 			if (user) {
 				token.id = user.id;
+				token.name = user.name;
+				token.email = user.email;
 				token.username = user.username;
 				token.role = user.role;
+				token.currentLevel = user.currentLevel;
+				token.accessToken = user.accessToken;
+				token.createdAt = user.createdAt;
+				token.updatedAt = user.updatedAt;
 			}
 			return token;
 		},
@@ -74,31 +102,17 @@ export const authOptions: NextAuthOptions = {
 			// Thêm thông tin từ token vào session
 			if (token && session.user) {
 				session.user.id = token.id as string;
+				session.user.name = token.name as string;
+				session.user.email = token.email as string;
 				session.user.username = token.username as string;
-				session.user.role = token.role as string;
+				session.user.role = token.role as Role;
+				session.user.currentLevel = token.currentLevel as Level;
+				session.accessToken = token.accessToken as string;
+				session.user.createdAt = token.createdAt;
+				session.user.updatedAt = token.updatedAt;
 			}
 			return session;
 		},
 	},
 	secret: process.env.NEXTAUTH_SECRET,
 };
-
-// Mock function - thay bằng database thật của bạn
-async function getUserByUsername(username: string) {
-	// Ví dụ với Prisma:
-	// return await prisma.user.findUnique({ where: { username } });
-	// const user = await fetch(`${process.env.API_URL}/auth/get-user`)
-
-	// Ví dụ mock:
-	const users = [
-		{
-			id: '17fa30f6-e1ba-4cb4-a59a-edafe2b958ac',
-			username: 'admin',
-			email: 'admin@example.com',
-			hashedPassword: await bcrypt.hash('admin', 10),
-			role: 'admin',
-		},
-	];
-
-	return users.find((u) => u.username === username);
-}

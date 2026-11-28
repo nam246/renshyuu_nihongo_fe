@@ -17,8 +17,8 @@ import {
 	CardHeader,
 	CardTitle,
 } from '@/components/ui/card';
-import PageHeader from '@/components/layout/page-header';
-import { ItemLevelBadge } from '@/components/entities';
+import PageHeader from '@/components/featured/page-header';
+import { ItemLevelBadge } from '@/components/entities/item-level-badge';
 import TestDetail from '@/components/test-detail/quick-test/test-detail';
 
 const mockQuestions: any[] = [

@@ -9,7 +9,7 @@ import ProgressOverviewCard from '@/components/layout/progress-overview-card';
 import RecentLessonsCard from '@/components/layout/recent-lessons-card';
 import WeeklyActivityChart from '@/components/layout/weekly-activity-chart';
 import StudyTimeCard from '@/components/layout/study-time-card';
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import TransactionDatatable from '../../components/layout/datatable-transaction';
 import { Level } from '@/types/types';
 

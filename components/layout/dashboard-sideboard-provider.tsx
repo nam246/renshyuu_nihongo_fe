@@ -37,6 +37,7 @@ import {
 
 import Logo from '@/components/Logo';
 import Link from 'next/link';
+import { useCurrentUser } from '@/hooks/use-currentUser';
 
 type menuSidebarItem = {
 	groupTitle: string;
@@ -45,7 +46,7 @@ type menuSidebarItem = {
 
 const menusSidebar: menuSidebarItem[] = [
 	{
-		groupTitle: 'Học tập',
+		groupTitle: 'Thư viện',
 		groupContent: [
 			{
 				icon: <BookOpenIcon />,
@@ -89,28 +90,11 @@ const menusSidebar: menuSidebarItem[] = [
 			},
 		],
 	},
-	// {
-	// 	groupTitle: 'Bookmarks',
-	// 	groupContent: [
-	// 		{
-	// 			icon: <Library />,
-	// 			title: 'Vocabulary',
-	// 			url: '/bookmarked-vocabulary',
-	// 		},
-	// 		{
-	// 			icon: <BookOpenIcon />,
-	// 			title: 'Grammar',
-	// 			url: '/bookmarked-grammar',
-	// 		},
-	// 		{
-	// 			icon: <Languages />,
-	// 			title: 'Kanji',
-	// 			url: '/bookmarked-kanji',
-	// 		},
-	// 	],
-	// },
+];
+
+const loggedMenuSidebar: menuSidebarItem[] = [
 	{
-		groupTitle: 'Create New Content',
+		groupTitle: 'Tạo tài nguyên học tập',
 		groupContent: [
 			{
 				icon: <ChartSplineIcon />,
@@ -129,7 +113,7 @@ const menusSidebar: menuSidebarItem[] = [
 			},
 			{
 				icon: <HashIcon />,
-				title: 'Collected Question',
+				title: 'Câu hỏi sưu tập',
 				url: '/add-question',
 			},
 			{
@@ -170,7 +154,7 @@ const menusSidebar: menuSidebarItem[] = [
 			},
 		],
 	},
-];
+]
 
 export default function DashBoardSideboardProvider({
 	children,
@@ -178,6 +162,7 @@ export default function DashBoardSideboardProvider({
 	children: React.ReactNode;
 }) {
 	const pathName = usePathname();
+	const { user, isAuthenticated, isLoading } = useCurrentUser(false);
 
 	return (
 		<SidebarProvider>
@@ -191,6 +176,7 @@ export default function DashBoardSideboardProvider({
 										<Logo />
 									</Link>
 								</SidebarMenuItem>
+								<SidebarGroupLabel>{'Học tập'}</SidebarGroupLabel>
 								<SidebarMenuItem>
 									<SidebarMenuButton
 										asChild
@@ -201,9 +187,9 @@ export default function DashBoardSideboardProvider({
 											<span>Học theo giáo trình</span>
 										</Link>
 									</SidebarMenuButton>
-									<SidebarMenuBadge className='bg-primary/10 rounded-full'>
+									{/* <SidebarMenuBadge className='bg-primary/10 rounded-full'>
 										5
-									</SidebarMenuBadge>
+									</SidebarMenuBadge> */}
 								</SidebarMenuItem>
 							</SidebarMenu>
 						</SidebarGroupContent>
@@ -231,6 +217,29 @@ export default function DashBoardSideboardProvider({
 							</SidebarGroupContent>
 						</SidebarGroup>
 					))}
+
+					{isAuthenticated ? loggedMenuSidebar.map((menu, idx) => (
+						<SidebarGroup key={idx}>
+							<SidebarGroupLabel>{menu.groupTitle}</SidebarGroupLabel>
+							<SidebarGroupContent>
+								<SidebarMenu>
+									{menu.groupContent.map((content, i) => (
+										<SidebarMenuItem key={i}>
+											<SidebarMenuButton
+												asChild
+												isActive={pathName === content.url ? true : false}
+											>
+												<Link href={content.url}>
+													{content.icon}
+													<span>{content.title}</span>
+												</Link>
+											</SidebarMenuButton>
+										</SidebarMenuItem>
+									))}
+								</SidebarMenu>
+							</SidebarGroupContent>
+						</SidebarGroup>
+					)) : <></>}
 				</SidebarContent>
 			</Sidebar>
 			{children}

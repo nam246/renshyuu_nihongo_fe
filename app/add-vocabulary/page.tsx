@@ -1,4 +1,4 @@
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import { AddVocabularyForm } from '../../components/form/add-vocabulary-form';
 
 const AddVocabularyPage = () => {

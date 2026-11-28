@@ -157,6 +157,7 @@ export const mockKanjis: Kanji[] = [
 export const mockLessons: Lesson[] = [
 	{
 		id: 'mock-lesson-n5-1',
+		lessonNumber: 1,
 		lessonTitle: 'Giới thiệu bản thân và trường học',
 		level: Level.N5,
 		source: Source.MINNA_NO_NIHONGO,
@@ -168,6 +169,7 @@ export const mockLessons: Lesson[] = [
 	},
 	{
 		id: 'mock-lesson-n4-1',
+		lessonNumber: 2,
 		lessonTitle: 'Kể về trải nghiệm du lịch',
 		level: Level.N4,
 		source: Source.MINNA_NO_NIHONGO,

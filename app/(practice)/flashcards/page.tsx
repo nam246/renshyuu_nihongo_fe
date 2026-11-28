@@ -15,8 +15,8 @@ import {
 	SelectValue,
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import PageHeader from '@/components/layout/page-header';
-import FlashcardApp from './_components/flashcard-app';
+import PageHeader from '@/components/featured/page-header';
+import FlashcardApp from '@/components/flashcards/flashcard-app';
 
 // Dữ liệu mẫu - sau này bạn có thể lấy từ API hoặc database
 

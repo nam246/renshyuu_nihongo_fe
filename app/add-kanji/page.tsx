@@ -1,4 +1,4 @@
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import { AddKanjiForm } from '../../components/form/add-kanji-form';
 
 const AddKanjiPage = () => {

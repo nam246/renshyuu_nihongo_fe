@@ -16,7 +16,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from '@/components/ui/select';
-import PageHeader from '@/components/layout/page-header';
+import PageHeader from '@/components/featured/page-header';
 import { ItemLevelBadge } from '@/components/entities/item-level-badge';
 import MockTestDetail from '@/components/test-detail/mock-test/mock-test-detail';
 import { Badge } from '@/components/ui/badge';

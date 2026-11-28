@@ -7,7 +7,7 @@ import {
 } from '@/components/ui/card';
 
 import Logo from '@/components/Logo';
-import RegisterForm from '@/app/(auth)/_components/register-form';
+import RegisterForm from '@/components/auth/register-form';
 
 const RegisterPage = () => {
 	return (

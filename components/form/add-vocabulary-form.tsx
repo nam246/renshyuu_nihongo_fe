@@ -26,6 +26,7 @@ import {
 	SelectValue,
 } from '@/components/ui/select';
 import { Example, Level, WordType, Source } from '@/types/types';
+import { Textarea } from '../ui/textarea';
 
 interface VocabularyFormData {
 	word: string;
@@ -37,6 +38,7 @@ interface VocabularyFormData {
 	mediaFile: File | null;
 	mediaPreview: string;
 	examples: Omit<Example, 'id'>[];
+	notes: {title: string; description: string;}[];
 }
 
 interface VocabularyFormProps {
@@ -57,6 +59,7 @@ export function AddVocabularyForm({ lessonId }: VocabularyFormProps) {
 			mediaFile: null as File | null,
 			mediaPreview: '',
 			examples: [{ title: '', description: '' }],
+			notes: [{ title: '', description: '' }],
 		} as VocabularyFormData,
 		onSubmit: async ({ value }) => {
 			try {
@@ -76,7 +79,7 @@ export function AddVocabularyForm({ lessonId }: VocabularyFormProps) {
 						})),
 				};
 
-				const response = await fetch('http://localhost:4000/vocabulary', {
+				const response = await fetch(`http://localhost:5262/api/vocabulary`, {
 					method: 'POST',
 					headers: {
 						'Content-Type': 'application/json',
@@ -85,8 +88,9 @@ export function AddVocabularyForm({ lessonId }: VocabularyFormProps) {
 				});
 
 				if (!response.ok) {
-					const errorData = await response.json();
-					throw new Error(errorData.message || 'Failed to create vocabulary');
+					const detail = await response.text();
+					console.error(response.status, response.url, detail);
+					throw new Error(`Failed to create vocabulary: ${response.status} ${detail}`)
 				}
 
 				toast.success('Thêm từ vựng thành công!');
@@ -245,9 +249,9 @@ export function AddVocabularyForm({ lessonId }: VocabularyFormProps) {
 									<SelectContent>
 										<SelectGroup>
 											<SelectLabel>Loại từ</SelectLabel>
-											{Object.values(WordType).map((wt, index) => (
-												<SelectItem key={index} value={wt}>
-													{wt}
+											{Object.entries(WordType).map(([key, label]) => (
+												<SelectItem key={key} value={key}>
+													{label}
 												</SelectItem>
 											))}
 										</SelectGroup>
@@ -330,48 +334,6 @@ export function AddVocabularyForm({ lessonId }: VocabularyFormProps) {
 				</CardContent>
 			</Card>
 
-			{/* Media Upload (UI Only) */}
-			<Card>
-				<CardHeader>
-					<CardTitle>Hình ảnh minh họa</CardTitle>
-				</CardHeader>
-
-				<CardContent>
-					<form.Field name='mediaFile'>
-						{(field) => (
-							<div className='w-full space-y-4'>
-								<Label>Tải lên hình ảnh</Label>
-								<Input
-									type='file'
-									accept='image/*'
-									onChange={(e) => handleMediaChange(e, field)}
-								/>
-								<CardDescription>Hỗ trợ: JPG, PNG, GIF (Tối đa 5MB)</CardDescription>
-								{mediaPreview && (
-									<div className='relative inline-block mt-2'>
-										<Image
-											src={mediaPreview}
-											alt='Preview'
-											width={200}
-											height={200}
-											className='max-w-xs h-auto rounded-lg border border-gray-300'
-										/>
-										<Button
-											variant='destructive'
-											type='button'
-											onClick={() => removeMedia(field)}
-											className='absolute -top-2 -right-2'
-										>
-											<X className='w-4 h-4' />
-										</Button>
-									</div>
-								)}
-							</div>
-						)}
-					</form.Field>
-				</CardContent>
-			</Card>
-
 			{/* Examples */}
 			<Card>
 				<CardHeader className='flex flex-row items-center justify-between'>
@@ -433,6 +395,78 @@ export function AddVocabularyForm({ lessonId }: VocabularyFormProps) {
 														onBlur={subField.handleBlur}
 														onChange={(e) => subField.handleChange(e.target.value)}
 														placeholder='Dịch tiếng Việt'
+													/>
+												)}
+											</form.Field>
+										</CardContent>
+									</Card>
+								))}
+							</>
+						)}
+					</form.Field>
+				</CardContent>
+			</Card>
+
+			<Card>
+				<CardHeader className='flex flex-row items-center justify-between'>
+					<CardTitle>Ghi chú</CardTitle>
+					<form.Field name='notes' mode='array'>
+						{(field) => (
+							<Button
+								variant={'outline'}
+								type='button'
+								onClick={() => field.pushValue({ title: '', description: '' })}
+							>
+								<Plus />
+								Thêm ghi chú
+							</Button>
+						)}
+					</form.Field>
+				</CardHeader>
+
+				<CardContent className='space-y-4'>
+					<form.Field name='notes' mode='array'>
+						{(field) => (
+							<>
+								{field.state.value.map((_, index) => (
+									<Card key={index}>
+										<CardHeader>
+											<CardTitle className='text-sm font-medium'>
+												Ghi chú {index + 1}
+											</CardTitle>
+
+											<CardAction>
+												{field.state.value.length > 1 && (
+													<Button
+														variant='destructive'
+														type='button'
+														size='icon'
+														onClick={() => field.removeValue(index)}
+													>
+														<X />
+													</Button>
+												)}
+											</CardAction>
+										</CardHeader>
+
+										<CardContent className='flex flel-col gap-3'>
+											<form.Field name={`examples[${index}].title`}>
+												{(subField) => (
+													<Input
+														value={subField.state.value}
+														onBlur={subField.handleBlur}
+														onChange={(e) => subField.handleChange(e.target.value)}
+														placeholder='Tiêu đề'
+													/>
+												)}
+											</form.Field>
+											<form.Field name={`examples[${index}].description`}>
+												{(subField) => (
+													<Textarea
+														value={subField.state.value}
+														onBlur={subField.handleBlur}
+														onChange={(e) => subField.handleChange(e.target.value)}
+														placeholder='Nội dung'
 													/>
 												)}
 											</form.Field>

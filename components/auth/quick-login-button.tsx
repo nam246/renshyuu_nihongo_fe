@@ -9,14 +9,14 @@ export default function QuickLoginButton() {
 	const router = useRouter();
 	const [loading, setLoading] = useState(false);
 
-	const handleSubmit = async (e: React.FormEvent) => {
+	const handleSubmit = async (e: React.SyntheticEvent) => {
 		e.preventDefault();
 		setLoading(true);
 
 		try {
 			const result = await signIn('credentials', {
-				username: 'admin',
-				password: 'admin',
+				username: 'demo',
+				password: 'Demo@123',
 				redirect: false,
 			});
 

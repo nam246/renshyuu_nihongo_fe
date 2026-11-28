@@ -9,9 +9,10 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 // import { useAuth } from '@/lib/auth-context';
-import { signIn } from 'next-auth/react';
+import { getSession, signIn } from 'next-auth/react';
 
 const LoginForm = () => {
+	
 	const router = useRouter();
 	// const { login, isLoading } = useAuth();
 	const [isVisible, setIsVisible] = useState(false);
@@ -20,7 +21,7 @@ const LoginForm = () => {
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState('');
 
-	const handleSubmit = async (e: React.FormEvent) => {
+	const handleSubmit = async (e: React.SyntheticEvent) => {
 		e.preventDefault();
 		setLoading(true);
 		setError('');
@@ -35,6 +36,10 @@ const LoginForm = () => {
 			if (res?.error) {
 				setError('Tên đăng nhập hoặc mật khẩu không chính xác.');
 			} else if (res?.ok) {
+				const session = await getSession();
+				if (session?.accessToken) {
+					localStorage.setItem('accessToken', session.accessToken);
+				}
 				router.refresh();
 				router.push('/dashboard');
 			}
