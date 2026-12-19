@@ -22,7 +22,13 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from '@/components/ui/dialog';
-
+import {
+	ContextMenu,
+	ContextMenuContent,
+	ContextMenuItem,
+	ContextMenuSeparator,
+	ContextMenuTrigger,
+} from '@/components/ui/context-menu';
 import { ItemLevelBadge } from './item-level-badge';
 import { ItemWordTypeBadge } from './item-wordtype-badge';
 import { ButtonBookmarked } from './button-bookmarked';
@@ -50,17 +56,11 @@ export const VocabularyCard = ({ vocabulary }: { vocabulary: Vocabulary }) => {
 						<ItemWordTypeBadge wordType={vocabulary.wordType} />
 					</div>
 				</CardTitle>
-				<CardAction>
-					<ButtonBookmarked
-						itemId={vocabulary.id}
-						itemType='vocabulary'
-					/>
-				</CardAction>
+
 			</CardHeader>
 			<CardContent>
 				<ItemTitle className='font-bold text-xl'>
 					{vocabulary.word}
-					<ButtonAudio word={vocabulary.word} />
 				</ItemTitle>
 
 				<ItemDescription>
@@ -70,9 +70,6 @@ export const VocabularyCard = ({ vocabulary }: { vocabulary: Vocabulary }) => {
 
 				<div>Ý nghĩa: {vocabulary.meaning}</div>
 			</CardContent>
-			<CardFooter>
-				<VocabularyDetails vocabulary={vocabulary} />
-			</CardFooter>
 		</Card>
 	);
 };

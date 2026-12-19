@@ -55,8 +55,9 @@ export type Grammar = {
 export type Kanji = {
 	id: string;
 	character: string;
-	onyomi?: string;
-	kunyomi?: string;
+	sinoVi: string;
+	onYomi: string[];
+	kunYomi: string[];
 	meaning: string;
 	source: Source;
 	level: Level;

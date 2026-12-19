@@ -30,19 +30,25 @@ import {
 	ItemFooter,
 	ItemHeader,
 	ItemTitle,
+	ItemMedia
 } from '@/components/ui/item';
+import {
+	ContextMenu,
+	ContextMenuContent,
+	ContextMenuItem,
+	ContextMenuSeparator,
+	ContextMenuTrigger,
+} from '@/components/ui/context-menu';
 
 import { ItemLevelBadge } from './item-level-badge';
 import { ButtonBookmarked } from './button-bookmarked';
-import { ButtonCopy } from './button-copy';
-import { ButtonAudio } from './button-audio';
-import { BookOpen, Eye, Volume2 } from 'lucide-react';
+import { ButtonCopy, ContextMenuItemCopy } from './button-copy';
+import { ButtonAudio, ContextMenuItemAudio } from './button-audio';
+import { BookOpen, Copy, Eye, SquareStack, Volume2 } from 'lucide-react';
 import { ItemExample } from './item-example';
-// import DetailsNotFound from '../../../_components/details-not-found';
-// import Examples from '../../../_components/examples';
-// import DetailsHeader from '../../../_components/details-header';
+import { Separator } from '@/components/ui/separator';
 
-export function KanjiCard({ kanji }: { kanji: Kanji }) {
+export function CardKanji({ kanji }: { kanji: Kanji }) {
 	return (
 		<Card>
 			{/* Header with level and bookmark */}
@@ -55,7 +61,7 @@ export function KanjiCard({ kanji }: { kanji: Kanji }) {
 						</span>
 					)}
 				</div>
-				<ButtonBookmarked 
+				<ButtonBookmarked
 					itemId={kanji.id}
 					itemType='kanji'
 				/>
@@ -75,7 +81,7 @@ export function KanjiCard({ kanji }: { kanji: Kanji }) {
 				</div>
 
 				{/* Onyomi and Kunyomi */}
-				<div className='mb-3 pb-3 border-b border-gray-200'>
+				{/* <div className='mb-3 pb-3 border-b border-gray-200'>
 					<div className='grid grid-cols-2 gap-3'>
 						<div>
 							<p className='text-xs font-medium text-gray-600 uppercase'>Âm On</p>
@@ -90,7 +96,7 @@ export function KanjiCard({ kanji }: { kanji: Kanji }) {
 							</p>
 						</div>
 					</div>
-				</div>
+				</div> */}
 
 				{/* Examples if available */}
 				{kanji.examples && kanji.examples.length > 0 && (
@@ -128,29 +134,75 @@ export function KanjiCard({ kanji }: { kanji: Kanji }) {
 	);
 }
 
+export function ItemKanji({
+	kanji,
+	...props
+}: { kanji: Kanji } & React.ComponentProps<typeof Item>) {
+	return (
+		<ContextMenu>
+			<ContextMenuTrigger>
+				<Item variant="outline" {...props} className='cursor-pointer'>
+					<ItemContent>
+						<ItemTitle>
+							<div className="flex h-5 items-center gap-4 text-sm">
+								<span className='font-bold text-xl text-primary'>{kanji.character}</span>
+								<Separator orientation="vertical" />
+								{kanji.kunYomi.map((ky, index) => (
+									<span key={index}>{ky}</span>
+								))}
+							</div>
+						</ItemTitle>
+						<ItemDescription>
+							{kanji.meaning}
+						</ItemDescription>
+					</ItemContent>
+				</Item>
+			</ContextMenuTrigger>
+			<ContextMenuContent>
+				<ContextMenuItem>
+					<BookOpen />
+					Đánh dấu
+				</ContextMenuItem>
+				<ContextMenuItem>
+					<SquareStack />
+					Xem thẻ
+				</ContextMenuItem>
+				<ContextMenuItem>
+					<Eye />
+					Xem chi tiết
+				</ContextMenuItem>
+				<ContextMenuSeparator />
+				<ContextMenuItemCopy character={kanji.character} />
+				<ContextMenuItemAudio word={kanji.character} />
+			</ContextMenuContent>
+		</ContextMenu>
+	)
+}
+
 export function KanjiDetails({ kanji }: { kanji: Kanji }) {
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant='outline' size="icon-sm"><Eye /></Button>
+				{/* <Button variant='outline' size="icon-sm"><Eye /></Button> */}
+				<ItemKanji kanji={kanji} />
 			</DialogTrigger>
 			<DialogContent className='min-w-[1000]'>
 				<DialogHeader>
-					<DialogTitle>Chi tiết Kanji</DialogTitle>
+					<DialogTitle>Chi tiết từ <span className='text-primary'>{kanji.character}</span></DialogTitle>
 					<DialogDescription>
-						Make changes to your profile here. Click save when you&apos;re done.
+						<ItemLevelBadge level={kanji.level} />
 					</DialogDescription>
 				</DialogHeader>
 				{/* Header với gradient background */}
-				<Item variant='muted' className='bg-primary'>
+				
+				<Item variant='muted' className=''>
 					<ItemContent>
-						<ItemTitle className='text-4xl font-bold tracking-tight'>
+						<ItemTitle className='text-4xl text-primary font-bold tracking-tight'>
 							{kanji.character}
 						</ItemTitle>
-						<ItemDescription className='text-xl text-white'>
-							{kanji.onyomi}
+						<ItemDescription className='text-xl'>
+							{kanji.meaning}
 						</ItemDescription>
-						<ItemLevelBadge level={kanji.level} />
 					</ItemContent>
 					<ItemActions>
 						<ButtonAudio word={kanji.character} />

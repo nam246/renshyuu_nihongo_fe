@@ -1,107 +1,85 @@
 'use client';
+
+import { useEffect, useState } from 'react';
 import { Bookmark } from 'lucide-react';
-import { useState, useCallback, useEffect } from 'react';
+import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
-import { toast as sonnerToast } from 'sonner';
-import { apiClient } from '@/lib/api-client';
 import { useCurrentUser } from '@/hooks/use-currentUser';
+import { getBookmarkedIds, setBookmark, type ItemType } from '@/lib/bookmark';
 
-type ItemType = 'vocabulary' | 'grammar' | 'kanji';
-
-interface BookmarkResponse {
-	isBookmarked: boolean;
+interface ButtonBookmarkedProps {
+	itemId: string;
+	itemType: ItemType;
+	onBookmarkChange?: (isBookmarked: boolean) => void;
 }
 
 export function ButtonBookmarked({
 	itemId,
 	itemType,
-	isBookmarked: initialIsBookmarked = false,
 	onBookmarkChange,
-}: {
-	itemId: string;
-	itemType: ItemType;
-	isBookmarked?: boolean;
-	onBookmarkChange?: (isBookmarked: boolean) => void;
-}) {
+}: ButtonBookmarkedProps) {
 	const { user } = useCurrentUser();
-	const [isBookmarked, setIsBookmarked] = useState(initialIsBookmarked);
+	const userId = user?.id;
+	const key = `${userId}:${itemType}:${itemId}`;
+
+	const [status, setStatus] = useState<{ key: string; value: boolean } | null>(null);
 	const [isLoading, setIsLoading] = useState(false);
-	const [isCheckingStatus, setIsCheckingStatus] = useState(true);
 
-	// Fetch bookmark status when component mounts
+	const isBookmarked = Boolean(userId) && status?.key === key && status.value;
+	const isChecking = Boolean(userId) && status?.key !== key;
+
 	useEffect(() => {
-		if (!user) {
-			setIsCheckingStatus(false);
-			return;
-		}
+		if (!userId) return;
+		let ignore = false;
 
-		const fetchBookmarkStatus = async () => {
-			try {
-				const response = await apiClient.get<BookmarkResponse>(
-					`/bookmark/status/${user.id}/${itemId}/${itemType}`,
-				);
-				setIsBookmarked(response.isBookmarked);
-			} catch (error) {
+		getBookmarkedIds(userId, itemType)
+			.then((ids) => {
+				if (!ignore) setStatus({ key, value: ids.has(itemId) });
+			})
+			.catch((error) => {
 				console.error('Error checking bookmark status:', error);
-				setIsBookmarked(initialIsBookmarked);
-			} finally {
-				setIsCheckingStatus(false);
-			}
+				if (!ignore) setStatus({ key, value: false });
+			});
+
+		return () => {
+			ignore = true;
 		};
+	}, [userId, itemType, itemId, key]);
 
-		fetchBookmarkStatus();
-	}, [user, itemId, itemType, initialIsBookmarked]);
-
-	const handleToggleBookmark = useCallback(async () => {
-		if (!user) {
-			sonnerToast.error('Vui lòng đăng nhập để sử dụng tính năng này');
+	const handleToggleBookmark = async () => {
+		if (!userId) {
+			toast.error('Vui lòng đăng nhập để sử dụng tính năng này');
 			return;
 		}
 
+		const nextState = !isBookmarked;
 		setIsLoading(true);
+
 		try {
-			const bookmarkData = {
-				userId: user.id,
-				[`${itemType}Id`]: itemId,
-			};
-
-			const response = await apiClient.post<BookmarkResponse>(
-				`/bookmark/toggle`,
-				bookmarkData,
-			);
-
-			const newBookmarkState = response.isBookmarked;
-			setIsBookmarked(newBookmarkState);
-
-			sonnerToast.success(
-				newBookmarkState ? 'Đã thêm bookmark' : 'Đã bỏ bookmark',
-				{
-					description: newBookmarkState
-						? 'Bookmark thành công'
-						: 'Xoá bookmark thành công',
-				},
-			);
-
-			onBookmarkChange?.(newBookmarkState);
+			await setBookmark(userId, itemType, itemId, nextState);
+			setStatus({ key, value: nextState });
+			onBookmarkChange?.(nextState);
+			toast.success(nextState ? 'Đã thêm bookmark' : 'Đã bỏ bookmark');
 		} catch (error) {
 			console.error('Bookmark toggle error:', error);
-			sonnerToast.error('Lỗi khi thao tác bookmark', {
+			toast.error('Lỗi khi thao tác bookmark', {
 				description: 'Vui lòng thử lại',
 			});
 		} finally {
 			setIsLoading(false);
 		}
-	}, [user, itemId, itemType, onBookmarkChange]);
+	};
 
 	return (
 		<Button
 			variant='outline'
 			size='icon-sm'
 			onClick={handleToggleBookmark}
-			disabled={isLoading || !user || isCheckingStatus}
+			disabled={isLoading || isChecking}
 			className='hover:bg-gray-100 transition-colors'
 			title={isBookmarked ? 'Bỏ bookmark' : 'Thêm bookmark'}
+			aria-pressed={isBookmarked}
 		>
 			<Bookmark
 				className={

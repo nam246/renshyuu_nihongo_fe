@@ -3,6 +3,8 @@ import { useState } from 'react';
 
 import { Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ContextMenuItem } from '@/components/ui/context-menu';
+import { toast } from 'sonner';
 
 export function ButtonCopy({ character }: { character: string }) {
 	const [copied, setCopied] = useState(false);
@@ -25,5 +27,24 @@ export function ButtonCopy({ character }: { character: string }) {
 				</>
 			)}
 		</Button>
+	);
+}
+
+export function ContextMenuItemCopy({ character }: { character: string }) {
+	const handleCopy = async () => {
+		try {
+			await navigator.clipboard.writeText(character);
+			toast.success('Đã Copy');
+		} catch (error) {
+			toast.error('Copy không thành công!', {
+				description: 'Error: ' + error,
+			});
+		}
+	};
+	return (
+		<ContextMenuItem onClick={handleCopy}>
+			<Copy />
+			Sao chép chữ Kanji
+		</ContextMenuItem>
 	);
 }
