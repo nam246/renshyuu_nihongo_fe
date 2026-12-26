@@ -1,109 +1,236 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Renshyuu Nihongo Frontend
 
-## Getting Started
+Giao diện web hỗ trợ học tiếng Nhật và luyện thi JLPT. Dự án được xây dựng bằng Next.js App Router, tập trung vào ba luồng chính: học từ vựng/ngữ pháp/Hán tự, làm bài luyện tập và theo dõi tiến độ học tập.
 
-First, run the development server:
+## Công nghệ
+
+- Next.js 16 và React 19
+- TypeScript với strict mode
+- Tailwind CSS 4
+- Shadcn UI / Radix UI
+- NextAuth.js với Credentials provider
+- TanStack Form và TanStack Table
+- Recharts và Sonner
+- pnpm
+
+## Tính năng
+
+### Học tập
+
+- Học ngữ pháp theo cấp độ JLPT N5-N1.
+- Học từ vựng theo từ, cách đọc, nghĩa, loại từ, ví dụ và nguồn giáo trình.
+- Học Hán tự với âm On, âm Kun, nghĩa, số nét và ví dụ.
+- Xem bài học theo số thứ tự, bao gồm các phần từ vựng, ngữ pháp, Kanji, đọc và nghe.
+- Lưu bookmark cho ngữ pháp, từ vựng và Kanji.
+
+### Luyện tập
+
+- Làm quick test.
+- Làm mock test theo cấp độ.
+- Luyện flashcard.
+- Luyện đọc và nghe.
+- Theo dõi câu hỏi, đáp án, tiến độ và thời gian làm bài.
+
+### Tài khoản và quản trị
+
+- Đăng nhập và đăng ký bằng Credentials.
+- Quản lý profile, cài đặt và thống kê học tập.
+- Dashboard với biểu đồ hoạt động theo tuần, thời gian học, bài học gần đây và tổng quan tiến độ.
+- Trang quản lý người dùng và nội dung luyện thi dành cho vai trò quản trị.
+
+### Giao diện
+
+- Sidebar, header, breadcrumb và notification.
+- Dark/light/system theme.
+- Responsive layout.
+- Trang marketing gồm hero, feature, cấp độ JLPT và FAQ.
+- Alert, dialog, table, form, tooltip, sheet và các thành phần UI của Shadcn.
+
+> Một số route và dữ liệu hiện đang dùng mock data hoặc đang được tiếp tục phát triển. Luồng nghiệp vụ thực tế phụ thuộc vào backend được cấu hình qua các biến môi trường.
+
+## Yêu cầu môi trường
+
+- Node.js 20 trở lên
+- pnpm
+- Backend API tương thích
+- Google OAuth chỉ cần thiết nếu provider OAuth được kích hoạt
+
+## Cài đặt
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev --port 3001
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sao chép file mẫu môi trường:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Tính năng chính
-
-- JWT Auth?
-- i18n?
-- dark mode?
-
-## Các route chính
-
-- learning/[level]/grammar
-- learning/[level]/vocabulary
-- learning/[level]/kanji
-- practice/[level]/grammar
-- practice/[level]/vocabulary
-- practice/[level]/kanji
-
-## Learning
-
-- learning sẽ cho học tập theo các bài học từ các nguồn giáo trình như Minna no Nihongo, Soumatome,...
-- Sau khi login thì có trang Dashboard cho phép track thời gian đã học theo tuần, số lượng từ vựng, ngữ pháp đã học
-- Cho phép tự nhập vào bài học mới, từ vựng hoặc kanji mới theo người dùng.
-- ...
-- Import bằng file PDF?
-- Import bằng ANki?
-
-## Practice
-
-- Xây dựng chức năng mô phỏng bài thi theo dạng trắc nghiệm theo từ vựng, kanji, ngữ pháp, nghe, đọc.
-- Khi login, người dùng cũng có thể tự nhập câu hỏi cho từ vựng, kanji, ngữ pháp, nghe, đọc
-
-## Chức năng làm bài thi thử
-
-## Có nên thêm 1 bảng giáo trình? (TextBook) => sẽ bỏ Source enum
-
-```
-Tên giáo trình
-level
-Lesson[]
-textBookSkillType? Grammar | Vocabulary | Kanji | Reading | Listening
+```bash
+cp .env.example .env.local
 ```
 
-## Chắc là thêm 1 tính năng admin dashboard bằng Django admin?
+Cấu hình các biến:
 
-## Layout theo nhóm trang (Grouped Layouts):
+```dotenv
+# Server-side
+API_URL=http://localhost:4000
 
-- app/(marketing)/layout.js: Cho các trang marketing (trang chủ, giới thiệu).
-- app/(dashboard)/layout.js: Cho các trang admin/dashboard (có sidebar, header riêng).
-- app/dashboard/page.js: Nội dung trang dashboard, được bao bọc bởi (dashboard)/layout.js.
+# Client-side
+NEXT_PUBLIC_API_URL=http://localhost:4000
 
-### Mẹo nâng cao
+# NextAuth
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your-secret-key
 
-- Grouped Layouts: Dùng (ten-group)/layout.js để tạo layout cho một nhóm trang mà không tạo thêm URL (ví dụ: (dashboard)).
-- Parallel Routes: Dùng @folder/layout.js để render nhiều layout cùng lúc (ví dụ: layout chính và layout modal).
-
-
-### Sửa lại page user
-
-- không sử dụng tab, chia ra từng page 1
-- sửa lại dashboard sidebar cho đúng link, tên.
-- bỏ nút đăng xuất ở trang user
-- sửa breadcrumb cho đúng với link
-
-### Tham khảo 1 homepage mới có cấu trúc như sau:
-
-```jsx
- <>
-    <Navbar />
-    <Hero />
-    <Features />
-    <FAQ />
-    <Testimonial />
-    <Pricing />
-    <Footer />
-</>
+# Google OAuth (tùy chọn)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
 ```
 
-- Mình sẽ sửa lại phần navbar, sử dụng navbar theo cấu trúc mới nhưng vẫn giữ lại giao diện navbar cũ
-- sửa phần hero, sử dụng hero mới
-- Thêm phần FAQ
-- Thêm phần features
-- Tham khảo 1 số block để đồng bộ giao diện trên đây https://www.shadcnui-blocks.com/components/radio-group
-- new nav menu đã tham khảo tại đây https://github.com/akash3444/shadcn-ui-landing-page/blob/main/app/page.tsx
+Chạy development server:
 
-## Note
+```bash
+pnpm dev
+```
+
+Mặc định ứng dụng chạy tại `http://localhost:3000`.
+
+## Scripts
+
+| Lệnh | Chức năng |
+| --- | --- |
+| `pnpm dev` | Chạy Next.js development server |
+| `pnpm build` | Build production |
+| `pnpm start` | Chạy production build |
+| `pnpm lint` | Chạy ESLint |
+
+## Phân thư mục
+
+```text
+.
+├── app/                         # Route và layout theo App Router
+│   ├── (auth)/                  # Đăng nhập, đăng ký
+│   ├── (learning)/              # Ngữ pháp, từ vựng, Kanji và bài học
+│   ├── (practice)/              # Flashcard, mock test, quick test
+│   ├── api/                     # Route handlers, bao gồm NextAuth
+│   ├── _private/                # Nội dung/dashboard UI nội bộ
+│   ├── _public/                 # Các trang và thành phần public
+│   ├── dashboard/               # Dashboard người dùng
+│   ├── profile/                 # Trang profile
+│   ├── settings/                # Cài đặt người dùng
+│   └── layout.tsx               # Root layout
+├── components/
+│   ├── auth/                    # Login/register components
+│   ├── entities/                # Card, badge, list, entity controls
+│   ├── featured/                # Components theo feature hoặc trang
+│   ├── form/                    # Form thêm/sửa dữ liệu
+│   ├── layout/                  # Header, sidebar, footer, shell
+│   ├── test-detail/             # Components cho màn hình làm bài
+│   └── ui/                      # Primitive UI của Shadcn/Radix
+├── hooks/                       # React custom hooks
+├── lib/
+│   ├── api-client.ts            # Fetch và Axios API client
+│   ├── auth.ts                  # Cấu hình NextAuth
+│   ├── bookmark.ts              # Logic bookmark
+│   ├── data.ts                  # Dữ liệu chia sẻ
+│   ├── mock-data.ts             # Mock data phát triển
+│   ├── constant.ts              # Hằng số
+│   └── utils.ts                 # Utility chung
+├── public/data/                 # Dữ liệu tĩnh
+├── styles/globals.css           # Tailwind và theme CSS
+└── types/                       # Domain types và NextAuth augmentation
+```
+
+Các thư mục có tiền tố `_` trong `app` không tự tạo URL route. Route groups `(auth)`, `(learning)` và `(practice)` nhóm layout/page mà không xuất hiện trong URL.
+
+## Route chính
+
+| Route | Chức năng |
+| --- | --- |
+| `/` | Trang chủ |
+| `/login`, `/register` | Xác thực |
+| `/grammar`, `/vocabulary`, `/kanji` | Danh sách học tập |
+| `/lesson` | Danh sách bài học |
+| `/lesson/[lessonNumber]` | Chi tiết bài học |
+| `/flashcards` | Luyện flashcard |
+| `/quick-test` | Bài kiểm tra nhanh |
+| `/mock-test` | Danh sách mock test |
+| `/mock-test/[id]` | Chi tiết mock test |
+| `/read-and-listen` | Luyện đọc và nghe |
+| `/dashboard` | Dashboard thống kê |
+| `/profile`, `/settings` | Thông tin và cài đặt tài khoản |
+| `/activities` | Hoạt động gần đây |
+
+Một số route quản trị/nội dung:
+
+- `/add-vocabulary`
+- `/add-grammar`
+- `/add-kanji`
+- `/add-question`
+- `/mock-test-builder`
+- `/bookmarked-vocabulary`
+- `/bookmarked-grammar`
+- `/bookmarked-kanji`
+- `/user-management`
+
+## Quy ước code
+
+### Naming
+
+- Component và type: `PascalCase`.
+- Hook: `useCamelCase`, ví dụ `usePagination`.
+- Function và biến: `camelCase`.
+- Route segment và thư mục feature: `kebab-case` hoặc theo tên route Next.js.
+- Enum/type domain đặt trong `types/types.ts`.
+- React component file dùng `.tsx`; utility và cấu hình dùng `.ts`.
+
+### Component
+
+- Ưu tiên Server Component, chỉ thêm `'use client'` khi cần state, browser API hoặc event.
+- `components/ui/` dành cho primitive UI tái sử dụng.
+- `components/featured/` và `components/entities/` dành cho component theo nghiệp vụ.
+- Không import bằng đường dẫn tương đối xuyên thư mục; dùng alias `@/`.
+
+Ví dụ:
+
+```tsx
+import { Button } from '@/components/ui/button';
+import { apiClient } from '@/lib/api-client';
+```
+
+### Style
+
+- Dùng Tailwind utility class, tránh tạo CSS tùy ý nếu utility đã đáp ứng.
+- Theme màu dùng CSS variable của Tailwind/Shadcn trong `styles/globals.css`.
+- Component UI mặc định theo style `new-york` của Shadcn.
+- Icon library chính là `lucide-react`.
+- Format mặc định của dự án sử dụng dấu tab và dấu nháy đơn trong TypeScript/TSX.
+
+### TypeScript
+
+- Bật strict mode; không dùng `any` nếu chưa có nguyên nhân rõ ràng.
+- API response và domain model nên được khai báo trong `types/types.ts` hoặc gần feature.
+- Ưu tiên interface/type rõ ràng cho props, response và state.
+
+### Data và API
+
+- Dùng `NEXT_PUBLIC_API_URL` cho client-side request.
+- Dùng `API_URL` cho server-side NextAuth/API logic.
+- Gửi access token qua `Authorization: Bearer <token>` trong các API client.
+- Không commit secret hoặc token; chỉ commit `.env.example` và dùng `.env.local` ở máy local.
+
+### Git
+
+- Commit message nên ngắn gọn, dùng dạng động từ: `add`, `fix`, `update`, `refactor`.
+- Trước khi tạo pull request, chạy:
+
+```bash
+pnpm lint
+pnpm build
+```
+
+## Hướng phát triển
+
+- Hoàn thiện tích hợp API cho các trang học tập và quản trị.
+- Thêm test cho route, component và logic API.
+- Chuẩn hóa dữ liệu mock và chuyển dần sang backend response type.
+- Bổ sung loading, error và empty state nhất quán.
+- Cân nhắc thêm i18n nếu sản phẩm hỗ trợ nhiều ngôn ngữ.
